@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #7656f6;
+  --color-brand-dark: #5a3dd8;
+  --color-brand-soft: #efeaff;
+  --color-coral: #ff6b6b;
+  --color-coral-soft: #ffe8e8;
+  --color-sunny: #ffca45;
+  --color-sunny-soft: #fff4d6;
+  --color-bubblegum: #f8b3b5;
+  --color-bubblegum-soft: #ffeef0;
+  --color-mint: #42fca6;
+  --color-mint-soft: #ddfff0;
+  --color-sky: #4ca9ff;
+  --color-sky-soft: #e4f2ff;
+  --color-cream: #fff8ed;
+  --color-ink: #292438;
+  --color-ink-soft: #6b657d;
+  --color-line: #ede7dc;
+
+  --shadow-soft: 0 18px 40px -22px rgba(41, 36, 56, 0.28);
+  --shadow-lift: 0 26px 50px -24px rgba(41, 36, 56, 0.38);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1.5deg);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@utility bg-dot-grid {
+  background-image: radial-gradient(rgba(41, 36, 56, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
